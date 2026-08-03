@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { fetchUmkmData } from '../services/api';
 import type { UmkmData } from '../types/umkm';
 import DetailUMKM from './DetailUMKM';
@@ -9,6 +9,19 @@ export default function DataBNBA() {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedUmkm, setSelectedUmkm] = useState<UmkmData | null>(null);
+
+  const formatNumber = (num: any) => {
+    if (!num) return '0';
+    return Number(num).toLocaleString('id-ID');
+  };
+
+  const stats = useMemo(() => {
+    const total = data.length;
+    const mikro = data.filter(d => d.skala_usaha === 'Mikro').length;
+    const kecil = data.filter(d => d.skala_usaha === 'Kecil').length;
+    const menengah = data.filter(d => d.skala_usaha === 'Menengah').length;
+    return { total, mikro, kecil, menengah };
+  }, [data]);
 
   useEffect(() => {
     const loadData = async () => {
@@ -68,9 +81,11 @@ export default function DataBNBA() {
         <div className="flex justify-center mb-12">
           <div className="text-center">
             <h4 className="text-[#193b58] font-bold text-base mb-1">Total UMKM</h4>
-            <p className="text-5xl font-black text-[#193b58] mb-1">25.943</p>
+            <p className="text-5xl font-black text-[#193b58] mb-1">
+              {loading ? <Loader2 className="w-10 h-10 animate-spin mx-auto text-[#193b58]" /> : formatNumber(stats.total)}
+            </p>
             <p className="text-sm text-slate-500">Unit Usaha</p>
-            <p className="text-xs text-slate-400 mt-1">31 Desember 2023</p>
+            <p className="text-xs text-slate-400 mt-1">Data Real-time API</p>
           </div>
         </div>
 
@@ -86,7 +101,7 @@ export default function DataBNBA() {
               <p className="text-xs text-slate-500 leading-relaxed mb-6 h-12">
                 Unit usaha yang hasil penjualan tahunannya sampai dengan paling banyak Rp2.000.000.000 (dua miliar rupiah)
               </p>
-              <p className="text-3xl font-black text-[#193b58]">25.630</p>
+              <p className="text-3xl font-black text-[#193b58]">{loading ? '-' : formatNumber(stats.mikro)}</p>
               <p className="text-xs text-slate-500 mt-1">Unit Usaha</p>
             </div>
           </div>
@@ -101,7 +116,7 @@ export default function DataBNBA() {
               <p className="text-xs text-slate-500 leading-relaxed mb-6 h-12">
                 Unit usaha yang hasil penjualan tahunannya lebih dari Rp2.000.000.000 (dua miliar rupiah) sampai dengan paling banyak Rp15.000.000.000
               </p>
-              <p className="text-3xl font-black text-[#193b58]">286</p>
+              <p className="text-3xl font-black text-[#193b58]">{loading ? '-' : formatNumber(stats.kecil)}</p>
               <p className="text-xs text-slate-500 mt-1">Unit Usaha</p>
             </div>
           </div>
@@ -116,7 +131,7 @@ export default function DataBNBA() {
               <p className="text-xs text-slate-500 leading-relaxed mb-6 h-12">
                 Unit usaha yang hasil penjualan tahunannya lebih dari Rp15.000.000.000 (lima belas miliar rupiah) sampai dengan paling banyak Rp50.000.000.000
               </p>
-              <p className="text-3xl font-black text-[#193b58]">27</p>
+              <p className="text-3xl font-black text-[#193b58]">{loading ? '-' : formatNumber(stats.menengah)}</p>
               <p className="text-xs text-slate-500 mt-1">Unit Usaha</p>
             </div>
           </div>
@@ -218,7 +233,7 @@ export default function DataBNBA() {
               <option>100</option>
             </select>
           </div>
-          <span className="font-medium">1-3 dari 25.943</span>
+          <span className="font-medium">1-{Math.min(filteredData.length, 10)} dari {formatNumber(stats.total)}</span>
           <div className="flex items-center gap-2">
             <button className="p-1.5 rounded border border-slate-200 hover:bg-slate-100 text-slate-400 disabled:opacity-50" disabled>
               <ChevronLeft className="w-5 h-5" />
