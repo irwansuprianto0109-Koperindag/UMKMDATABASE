@@ -23,7 +23,8 @@ const wilayahData = [
   { name: 'KELAY', value: 250 },
 ];
 
-const formatNumber = (num: number | string) => {
+const formatNumber = (num: any) => {
+  if (!num) return '0';
   return Number(num).toLocaleString('id-ID');
 };
 
