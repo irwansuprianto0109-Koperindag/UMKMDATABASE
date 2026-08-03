@@ -20,9 +20,13 @@ export default function LoginModal({ isOpen, onClose, onLogin }: LoginModalProps
       setError('Silakan isi email dan password.');
       return;
     }
-    // Simulate API login call
-    setError('');
-    onLogin();
+    
+    if (email === 'admin@beraukab.go.id' && password === 'admin123') {
+      setError('');
+      onLogin();
+    } else {
+      setError('Email atau password salah.');
+    }
   };
 
   return (
