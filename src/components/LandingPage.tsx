@@ -23,8 +23,8 @@ const wilayahData = [
   { name: 'KELAY', value: 250 },
 ];
 
-const formatNumber = (num: number) => {
-  return num.toLocaleString('id-ID');
+const formatNumber = (num: number | string) => {
+  return Number(num).toLocaleString('id-ID');
 };
 
 const CustomTooltip = ({ active, payload, label }: any) => {
