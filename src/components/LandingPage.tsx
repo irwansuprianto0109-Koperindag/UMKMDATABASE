@@ -3,7 +3,7 @@ import { LogIn, Store, Diamond, Briefcase, Award, ArrowRight, Loader2 } from 'lu
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import LoginModal from './LoginModal';
 import { fetchUmkmData } from '../services/api';
-import { UmkmData } from '../types/umkm';
+import type { UmkmData } from '../types/umkm';
 
 interface LandingPageProps {
   onLoginSuccess: () => void;
