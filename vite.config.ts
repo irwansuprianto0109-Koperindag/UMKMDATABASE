@@ -24,7 +24,7 @@ const vercelApiMockPlugin = () => {
           };
           
           await handler(req, res);
-        } catch (error) {
+        } catch {
           res.statusCode = 500;
           res.end('Error loading API mock');
         }
