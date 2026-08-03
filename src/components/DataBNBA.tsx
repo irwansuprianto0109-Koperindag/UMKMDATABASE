@@ -171,7 +171,7 @@ export default function DataBNBA() {
         ) : filteredData.length === 0 ? (
           <div className="p-20 text-center text-slate-500 bg-white">
             <Store className="w-12 h-12 mx-auto mb-4 text-slate-300" />
-            <p className="text-base">Tidak ada data ditemukan</p>
+            <p className="text-base">Data Tidak Tersedia</p>
           </div>
         ) : (
           <div className="overflow-x-auto bg-white">
