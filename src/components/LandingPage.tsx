@@ -223,16 +223,10 @@ export default function LandingPage({ onLoginSuccess }: LandingPageProps) {
                   <Loader2 className="w-10 h-10 text-[#00475e] animate-spin" />
                   <p className="text-slate-500">Memuat data dari API...</p>
                 </div>
-              ) : error ? (
-                <div className="h-[500px] w-full flex items-center justify-center">
-                  <div className="bg-red-50 text-red-600 px-6 py-4 rounded-lg">
-                    {error}
-                  </div>
-                </div>
-              ) : stats.wilayahData.length === 0 ? (
+              ) : error || stats.wilayahData.length === 0 ? (
                 <div className="h-[500px] w-full flex items-center justify-center">
                   <div className="text-slate-500">
-                    Tidak ada data yang tersedia saat ini.
+                    Data Tidak Tersedia
                   </div>
                 </div>
               ) : (
